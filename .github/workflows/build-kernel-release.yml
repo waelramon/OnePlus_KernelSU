@@ -1230,15 +1230,7 @@ jobs:
 
           # Common features across ALL devices in this build (intersection)
           CF=()
-          jq -e 'all(.[]; (.hmbird   // false) == true)' <<< "$JSON_BUILD_DATA" >/dev/null 2>&1 && CF+=("🐦 HMBIRD")
-          jq -e 'all(.[]; (.bbr      // false) == true)' <<< "$JSON_BUILD_DATA" >/dev/null 2>&1 && CF+=("🚀 BBR")
-          jq -e 'all(.[]; (.bbr3     // false) == true)' <<< "$JSON_BUILD_DATA" >/dev/null 2>&1 && CF+=("🚀 BBRv3")
-          jq -e 'all(.[]; (.bbg      // false) == true)' <<< "$JSON_BUILD_DATA" >/dev/null 2>&1 && CF+=("🛡️ BBG")
-          jq -e 'all(.[]; (.ttl      // false) == true)' <<< "$JSON_BUILD_DATA" >/dev/null 2>&1 && CF+=("🌐 TTL")
-          jq -e 'all(.[]; (.ip_set   // false) == true)' <<< "$JSON_BUILD_DATA" >/dev/null 2>&1 && CF+=("🧱 IP_SET & IPv6 NAT")
           jq -e 'all(.[]; (.unicode  // false) == true)' <<< "$JSON_BUILD_DATA" >/dev/null 2>&1 && CF+=("🔧 Unicode Fix")
-          jq -e 'all(.[]; (.ds       // false) == true)' <<< "$JSON_BUILD_DATA" >/dev/null 2>&1 && CF+=("💻 Droidspaces")
-          jq -e 'all(.[]; (.ntsync   // false) == true)' <<< "$JSON_BUILD_DATA" >/dev/null 2>&1 && CF+=("🔃 NTSync")
           jq -e 'all(.[]; (.sdp900ma // false) == true)' <<< "$JSON_BUILD_DATA" >/dev/null 2>&1 && CF+=("🔌 Faster SDP Charging")
           if [ ${#CF[@]} -gt 0 ]; then
             COMMON_FEATURES=""
